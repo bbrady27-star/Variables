@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brady's Sneaker Store | Premium Footwear</title>
+
+<style>
+
+/* ==================================
+   BRADY'S PREMIUM SNEAKER STORE
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111111;
+}
+
+/* ANNOUNCEMENT BAR */
+
+.announcement {
+    background: #111111;
+    color: white;
+    text-align: center;
+    padding: 11px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111111;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.cart-button {
+    background: #111111;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: #f5f5f5;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #2563eb;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 75px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 15px;
+    color: #666666;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.shop-button {
+    display: inline-block;
+    background: #111111;
+    color: white;
+    padding: 16px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* PRODUCT SECTION */
+
+.products {
+    padding: 60px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: #777777;
+    font-size: 13px;
+}
+
+/* PRODUCT CARD */
+
+.product {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 55px;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* PRODUCT IMAGE */
+
+.image-container {
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.shoe-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.image-container:hover .shoe-image {
+    transform: scale(1.04);
+}
+
+.product-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: white;
+    color: #111111;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* PRODUCT DETAILS */
+
+.product-details {
+    padding: 15px 0;
+}
+
+.category {
+    color: #777777;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.product-details h2 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.product-description {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+/* PRODUCT OPTIONS */
+
+.option-label {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.quantity-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dddddd;
+    background: white;
+    color: #111111;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quantity-controls button:hover {
+    border-color: #111111;
+    background: #111111;
+    color: white;
+}
+
+#quantity {
+    font-size: 17px;
+    font-weight: bold;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* ADD TO CART */
+
+#addBtn {
+    width: 100%;
+    padding: 19px;
+    border: none;
+    border-radius: 30px;
+    background: #111111;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#addBtn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* PRODUCT FEATURES */
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+}
+
+.features p {
+    font-size: 11px;
+    color: #777777;
+}
+
+/* SHOPPING SUMMARY */
+
+.summary {
+    background: #f5f5f5;
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary p {
+    font-size: 12px;
+    color: #777777;
+    text-align: center;
+}
+
+.summary span {
+    display: block;
+    color: #111111;
+    font-size: 22px;
+    font-weight: 900;
+    margin-top: 8px;
+}
+
+#revenue {
+    color: #2563eb;
+}
+
+/* MESSAGE */
+
+#message {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.completed {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111111;
+    color: white;
+    padding: 35px 7%;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .products {
+        padding: 40px 20px;
+    }
+
+    .product {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .shoe-image {
+        height: 300px;
+    }
+
+    .product-details h2 {
+        font-size: 30px;
+    }
+
+    .summary {
+        padding: 30px 20px;
+    }
+
+    .summary p {
+        width: 40%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    FREE SHIPPING ON ORDERS OVER $100
+</div>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        BRADY<span>.</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#products">SNEAKERS</a></li>
+        <li><a href="#about">ABOUT</a></li>
+    </ul>
+
+    <div class="cart-button">
+        CART (<span id="cartCount">0</span>)
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-label">
+        PERFORMANCE MEETS STYLE
+    </div>
+
+    <h1>BUILT TO<br>MOVE.</h1>
+
+    <p>
+        Premium sneakers designed for performance,
+        comfort, and everyday style.
+        Find your next favorite pair.
+    </p>
+
+    <a href="#products" class="shop-button">
+        SHOP SNEAKERS →
+    </a>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+    <div class="section-heading">
+
+        <h2>Featured Sneakers</h2>
+
+        <p>Designed for everyday performance.</p>
+
+    </div>
+
+    <div class="product">
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="image-container">
+
+            <div class="product-badge">
+                BEST SELLER
+            </div>
+
+            <img
+                class="shoe-image"
+                src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=90"
+                alt="Premium athletic sneaker"
+            >
+
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+
+        <div class="product-details">
+
+            <div class="category">
+                BRADY PERFORMANCE
+            </div>
+
+            <h2>Air Performance</h2>
+
+            <p class="product-description">
+                Designed for movement. Built for everyday comfort.
+                Experience premium style with a modern athletic
+                silhouette and lightweight feel.
+            </p>
+
+            <!-- PRICE -->
+
+            <div class="price" id="displayPrice">
+                $100
+            </div>
+
+            <!-- QUANTITY -->
+
+            <div class="option-label">
+                QUANTITY
+            </div>
+
+            <div class="quantity-controls">
+
+                <button id="decreaseBtn">−</button>
+
+                <span id="quantity">10</span>
+
+                <button id="increaseBtn">+</button>
+
+            </div>
+
+            <!-- ADD TO CART -->
+
+            <button id="addBtn">
+                ADD TO CART
+            </button>
+
+            <!-- PRODUCT FEATURES -->
+
+            <div class="features">
+
+                <p>✓ Premium quality</p>
+
+                <p>✓ Secure checkout</p>
+
+                <p>✓ Easy returns</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SHOPPING SUMMARY -->
+
+<section class="summary">
+
+    <p>
+        SELECTED QUANTITY
+        <span id="summaryQuantity">10</span>
+    </p>
+
+    <p>
+        PRICE PER PAIR
+        <span id="summaryPrice">$100</span>
+    </p>
+
+    <p>
+        TOTAL VALUE
+        <span id="revenue">$1,000</span>
+    </p>
+
+</section>
+
+<!-- MESSAGE -->
+
+<div id="message"></div>
+
+<!-- FOOTER -->
+
+<footer id="about">
+
+    <h2>BRADY.</h2>
+
+    <p>PERFORMANCE. STYLE. INNOVATION.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// STEP 1: Store information
+
+let shoePrice = 100;
+let shoesSold = 10;
+let revenue = shoePrice * shoesSold;
+let cartCount = 0;
+
+
+// STEP 2: Find HTML elements
+
+let quantityText = document.getElementById("quantity");
+let summaryQuantity = document.getElementById("summaryQuantity");
+let revenueText = document.getElementById("revenue");
+let priceText = document.getElementById("displayPrice");
+let summaryPrice = document.getElementById("summaryPrice");
+let cartText = document.getElementById("cartCount");
+let message = document.getElementById("message");
+
+
+// STEP 3: Update the screen
+
+function updateScreen() {
+
+    revenue = shoePrice * shoesSold;
+
+    quantityText.textContent = shoesSold;
+
+    summaryQuantity.textContent = shoesSold;
+
+    revenueText.textContent =
+        "$" + revenue.toLocaleString("en-US");
+
+    priceText.textContent = "$" + shoePrice;
+
+    summaryPrice.textContent = "$" + shoePrice;
+
+    cartText.textContent = cartCount;
+
+}
+
+
+// STEP 4: Increase quantity
+
+function increaseQuantity() {
+
+    shoesSold = shoesSold + 1;
+
+    message.textContent = "";
+
+    updateScreen();
+
+}
+
+
+// STEP 5: Decrease quantity
+
+function decreaseQuantity() {
+
+    if (shoesSold > 1) {
+
+        shoesSold = shoesSold - 1;
+
+        message.textContent = "";
+
+        updateScreen();
+
+    }
+
+}
+
+
+// STEP 6: Add sneakers to cart
+
+function addToCart() {
+
+    cartCount = cartCount + shoesSold;
+
+    message.textContent =
+        "✓ Successfully added " + shoesSold +
+        " pairs to your shopping cart!";
+
+    message.classList.add("completed");
+
+    updateScreen();
+
+}
+
+
+// STEP 7: Connect buttons
+
+document.getElementById("increaseBtn")
+    .addEventListener("click", increaseQuantity);
+
+document.getElementById("decreaseBtn")
+    .addEventListener("click", decreaseQuantity);
+
+document.getElementById("addBtn")
+    .addEventListener("click", addToCart);
+
+
+// STEP 8: Display starting values
+
+updateScreen();
+
+</script>
+
+</body>
+</html>
